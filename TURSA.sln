@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37216.2 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TURSA", "TURSA\TURSA.csproj", "{5CC3F629-28F6-41FD-895D-0083EBAAAE1B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KartSinyal", "KartSinyal\KartSinyal.csproj", "{7A3C2E51-4B8D-4F6A-9C21-5D7E8F9A0B12}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5CC3F629-28F6-41FD-895D-0083EBAAAE1B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CC3F629-28F6-41FD-895D-0083EBAAAE1B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5CC3F629-28F6-41FD-895D-0083EBAAAE1B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5CC3F629-28F6-41FD-895D-0083EBAAAE1B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7A3C2E51-4B8D-4F6A-9C21-5D7E8F9A0B12}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7A3C2E51-4B8D-4F6A-9C21-5D7E8F9A0B12}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7A3C2E51-4B8D-4F6A-9C21-5D7E8F9A0B12}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7A3C2E51-4B8D-4F6A-9C21-5D7E8F9A0B12}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8462A3B7-914E-4EBE-B71D-136760B9FEED}
+	EndGlobalSection
+EndGlobal
