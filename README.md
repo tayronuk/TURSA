@@ -1,80 +1,52 @@
-# TURSA – Go-Kart Track & Ride Management
+# TURSA
 
-TURSA is a Windows desktop application for running a go-kart track. Staff plan rides, assign karts to drivers, record laps live and track kart maintenance. Drivers log in with their phone number to see their own rides, lap times and monthly ranking.
+A Windows desktop app for running a go-kart track. I wrote it in C# with Windows Forms and MySQL. Staff plan rides, give karts to drivers, record laps and keep track of kart maintenance. Drivers can log in with their phone number and see their own lap times.
+
+The interface and the code are in Turkish.
 
 ![Login screen](docs/login.png)
 
-## Features
+## What it does
 
-**Admin side**
-- **Overview dashboard**: daily and monthly totals with column charts.
-- **Ride preparation**: pick a track and a lap count, then assign karts to drivers.
-- **Live ride**: lap times are recorded automatically from simulated transponder signals (the `KartSinyal` library), or by hand with the *Save Lap* button.
-- **Ride results & history**: per-driver lap times, best lap, amount charged.
-- **Monthly ranking** of drivers.
-- **Kart management** and **maintenance records**: each kart has a maintenance interval in laps, and the app warns when a kart is due.
-- **Track management**: length, capacity, minimum participants, price per lap, open/closed.
-- **User management** and **business settings**.
-- **Reports**: filter by date range and export to PDF (`PrintDocument`) or CSV.
+For staff:
 
-**Driver side**
-- Phone number login. A pre-registered driver sets a password on first login.
-- Personal summary, ride history and account settings.
+- Prepare a ride: pick a track and a lap count, then assign karts to drivers
+- Record laps during the ride, either by hand or from simulated kart signals (the `KartSinyal` project)
+- See past rides, best laps and the monthly driver ranking
+- Get a warning when a kart has done enough laps to need maintenance
+- Manage tracks, karts, users and prices
+- Export reports to PDF or CSV
 
-**Security**
-- Passwords are stored as salted PBKDF2 hashes (100,000 iterations).
-- User input reaches SQL only through query parameters (`MySqlCommand.Parameters`).
+For drivers:
 
-## Tech Stack
+- Log in with a phone number and set a password on the first login
+- See their rides, lap times and account
 
-| | |
-|---|---|
-| Language | C# |
-| UI | Windows Forms (.NET Framework 4.8), `System.Windows.Forms.DataVisualization` charts |
-| Database | MySQL 8 via `MySql.Data` (NuGet) |
-| Extra project | `KartSinyal`: a class library that simulates lap signals from karts crossing the finish line |
+Passwords are stored as salted PBKDF2 hashes.
 
-## Database
+## Running it
 
-Nine tables: `yoneticiler` (admins), `kullanicilar` (drivers), `pistler` (tracks), `kartlar` (karts), `suruslar` (rides), `katilimcilar` (ride participants), `turlar` (laps), `bakimlar` (maintenance), `isletme_ayarlari` (business settings).
+You need Windows, Visual Studio 2022 with the ".NET desktop development" workload, and MySQL 8.
 
-![Entity relationship diagram](docs/er-diagram.png)
-
-## Getting Started
-
-**Requirements:** Windows, Visual Studio 2022 (".NET desktop development" workload), MySQL Server 8.
-
-1. Clone the repository:
+1. Clone the repo and create the database:
    ```bash
    git clone https://github.com/tayronuk/TURSA.git
-   ```
-2. Create the database (schema only, no data):
-   ```bash
+   cd TURSA
    mysql -u root -p < database/tursa_schema.sql
    ```
-3. *(Optional)* Load the fictional demo data:
+2. If you want some made-up data to look at:
    ```bash
    mysql -u root -p < TURSA_demo_veriler.sql
    ```
-   Demo logins: admin `demo` / `1234`, driver `05990000001` / `1234`.
-4. Set the MySQL root password as an environment variable. The app reads it at startup and never stores it in code:
+   Then you can log in as admin `demo` / `1234` or as driver `05990000001` / `1234`.
+3. Put your MySQL password in an environment variable. The other connection settings are in `TURSA/Veritabani.cs`.
    ```powershell
    setx TURSA_DB_PASSWORD "your-mysql-password"
    ```
-   The connection settings (server `localhost`, port `3306`, database `tursa_db`, user `root`) are in `TURSA/Veritabani.cs`.
-5. Open `TURSA.sln` in Visual Studio, let NuGet restore the packages, and press **F5**.
+4. Open `TURSA.sln` in Visual Studio and press F5.
 
-## Project Structure
+## Database
 
-```text
-TURSA.sln
-├── TURSA/                 # Windows Forms app (one *Kontrol.cs UserControl per screen)
-│   ├── Veritabani.cs      # MySQL connection helper
-│   ├── Guvenlik.cs        # PBKDF2 password hashing
-│   └── Sorgular.cs        # shared SQL queries
-├── KartSinyal/            # lap-signal simulator class library
-├── database/tursa_schema.sql
-└── TURSA_demo_veriler.sql # fictional demo data
-```
+There are nine tables:
 
-> The UI and code identifiers are in Turkish.
+![Tables and relations](docs/er-diagram.png)
