@@ -6,6 +6,14 @@ The interface and the code are in Turkish.
 
 ![Login screen](docs/login.png)
 
+![Admin overview](docs/dashboard.png)
+
+![A ride in progress, with laps coming in from simulated kart signals](docs/live-ride.png)
+
+![Result of a finished ride](docs/ride-result.png)
+
+(The names and numbers in the screenshots come from the made-up demo data.)
+
 ## What it does
 
 For staff:
