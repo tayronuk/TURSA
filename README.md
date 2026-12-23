@@ -1,5 +1,7 @@
 # Karting Management System (TURSA)
 
+[Türkçe](README.tr.md)
+
 A Windows desktop app for running a go-kart track. I wrote it in C# with Windows Forms and MySQL. Staff plan rides, give karts to drivers, record laps and keep track of kart maintenance. Drivers can log in with their phone number and see their own lap times.
 
 The interface and the code are in Turkish.
