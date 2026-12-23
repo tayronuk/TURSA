@@ -1,4 +1,4 @@
-# TURSA
+# Karting Management System (TURSA)
 
 A Windows desktop app for running a go-kart track. I wrote it in C# with Windows Forms and MySQL. Staff plan rides, give karts to drivers, record laps and keep track of kart maintenance. Drivers can log in with their phone number and see their own lap times.
 
@@ -38,8 +38,8 @@ You need Windows, Visual Studio 2022 with the ".NET desktop development" workloa
 
 1. Clone the repo and create the database:
    ```bash
-   git clone https://github.com/tayronuk/TURSA.git
-   cd TURSA
+   git clone https://github.com/tayronuk/karting-management-system.git
+   cd karting-management-system
    mysql -u root -p < database/tursa_schema.sql
    ```
 2. If you want some made-up data to look at:
